@@ -31,6 +31,10 @@ import lumenShot2 from '@assets/lumen-screenshot-2.webp';
 import lumenShot3 from '@assets/lumen-screenshot-3.webp';
 import lumenShot4 from '@assets/lumen-screenshot-4.webp';
 import lumenShot5 from '@assets/lumen-screenshot-5.webp';
+import manabiShot1 from '@assets/manabi-screenshot-1.webp';
+import manabiShot2 from '@assets/manabi-screenshot-2.webp';
+import manabiShot3 from '@assets/manabi-screenshot-3.webp';
+import manabiShot4 from '@assets/manabi-screenshot-4.webp';
 
 /**
  * All static portfolio content lives here; the section components in
@@ -51,6 +55,7 @@ export interface SocialLink {
 export interface Project {
   number: string;
   name: string;
+  badge?: string;
   description: string;
   stack: string[];
   accent: string;
@@ -92,6 +97,23 @@ export const socialLinks: SocialLink[] = [
 export const projects: Project[] = [
   {
     number: '01',
+    name: 'MANABI',
+    badge: '3000+ users',
+    description: 'A platform that helps developers find their next project.',
+    stack: ['Python 68.1%', 'TypeScript 30.2%', 'CSS 1.2%', 'JavaScript 0.4%', 'HTML 0.1%'],
+    accent: 'coral',
+    url: 'https://manabi.is-a.software/',
+    github: 'https://github.com/PIYUSH-NEXTGEN/Manabi',
+    details: [
+      'Cut the time googling and asking ai for projects ideas',
+      'It helps you find good quality project ideas for hackathons/learning/resume and you can even submit your repo and show your work to everyone',
+      'Open for sponsorships and collaborations DM if interested',
+    ],
+    capabilities: [],
+    images: [manabiShot1, manabiShot2, manabiShot3, manabiShot4],
+  },
+  {
+    number: '02',
     name: 'LUMEN',
     description: 'A command-line and API-based image analysis tool for quality metrics, channel statistics, dominant colours, and exact-hash duplicate detection.',
     stack: ['Python', 'NumPy', 'Pandas', 'Pillow', 'Pydantic', 'Typer', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'React + Vite', 'pytest'],
@@ -111,7 +133,7 @@ export const projects: Project[] = [
 ];
 
 /* Reserved card slots — kept in the grid but empty until the next project ships. */
-export const emptyProjectSlots = 1;
+export const emptyProjectSlots = 2;
 
 export const skills: SkillGroup[] = [
   {
