@@ -115,6 +115,7 @@ export function ModalBackdrop({ visible, closing, onClose, label, panelTestId, p
         ref={panelRef}
         className={panelClassName}
         data-testid={panelTestId}
+        data-lenis-prevent
         tabIndex={-1}
         onClick={(event) => event.stopPropagation()}
         onKeyDown={handleTabKey}

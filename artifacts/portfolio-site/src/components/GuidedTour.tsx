@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { scrollToInstant } from '@/lib/smoothScroll';
 
 /* ── Guided tour ───────────────────────────────────────────────────────
    A virtual cursor walks first-time visitors through the site: it glides
@@ -187,7 +188,7 @@ export default function GuidedTour() {
     const startY = window.scrollY;
     const dist = Math.abs(targetY - startY);
     if (dist < 4) return;
-    await tween(Math.min(2600, Math.max(750, dist * 0.55)), (t) => window.scrollTo({ top: startY + (targetY - startY) * t, behavior: 'instant' }));
+    await tween(Math.min(2600, Math.max(750, dist * 0.55)), (t) => scrollToInstant(startY + (targetY - startY) * t));
   };
 
   /* The tour always ends at the top of the page. Unlike the tweens above,
@@ -196,12 +197,12 @@ export default function GuidedTour() {
   const returnToTop = () => new Promise<void>((resolve) => {
     const startY = window.scrollY;
     if (startY < 4 || skipScrollRef.current) { resolve(); return; }
-    if (reducedRef.current) { window.scrollTo(0, 0); resolve(); return; }
+    if (reducedRef.current) { scrollToInstant(0); resolve(); return; }
     const start = performance.now();
     const duration = Math.min(2400, Math.max(700, startY * 0.45));
     const frame = (now: number) => {
       const t = Math.min(1, (now - start) / duration);
-      window.scrollTo(0, startY * (1 - easeInOutCubic(t)));
+      scrollToInstant(startY * (1 - easeInOutCubic(t)));
       if (t < 1) requestAnimationFrame(frame); else resolve();
     };
     requestAnimationFrame(frame);
@@ -275,7 +276,7 @@ export default function GuidedTour() {
     const duration = Math.min(2600, Math.max(750, Math.max(scrollDist, cursorDist) * 0.55));
     await tween(duration, (t) => {
       const scroll = startScroll + (targetScroll - startScroll) * t;
-      window.scrollTo({ top: scroll, behavior: 'instant' });
+      scrollToInstant(scroll);
       // Sticky/fixed targets must use live viewport coordinates, not document Y.
       const live = el.getBoundingClientRect();
       setCursorPos(sx + (live.left + live.width * fx - sx) * t, sy + (live.top + live.height * fy - sy) * t);
@@ -347,7 +348,7 @@ export default function GuidedTour() {
               const bottom = window.innerHeight - 40;
               const delta = last.bottom > bottom ? last.bottom - bottom : last.top < top ? last.top - top : 0;
               if (delta) {
-                window.scrollTo({ top: window.scrollY + delta, behavior: 'instant' });
+                scrollToInstant(window.scrollY + delta);
                 last = caret.getBoundingClientRect();
               }
               setCursorPos(last.right - 2, last.top + last.height / 2);

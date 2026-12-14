@@ -9,6 +9,8 @@ import { IntroSequence } from '@/components/intro/IntroSequence';
 import { CursorSlash, NavKatana } from '@/components/Katana';
 import { ModalBackdrop, useModalClose } from '@/components/Modal';
 import GuidedTour, { startGuidedTour } from '@/components/GuidedTour';
+import SmoothScroll from '@/components/SmoothScroll';
+import { scrollToSmooth } from '@/lib/smoothScroll';
 import { DecorativeBranches } from '@/components/Decorations';
 import { WanderingCat } from '@/components/WanderingCat';
 import NotFound from '@/pages/NotFound';
@@ -67,7 +69,7 @@ function ScrollToTop() {
   return (
     <button
       type="button"
-      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      onClick={() => scrollToSmooth(0)}
       aria-label="Scroll back to top"
       title="Back to top"
       data-testid="button-scroll-top"
@@ -529,7 +531,7 @@ function Contact() {
 }
 
 function Home() {
-  return <main className="site-shell theme-editorial paper-noise"><CursorSlash /><DecorativeBranches /><FallingLeaves /><WanderingCat /><Header /><Hero /><Projects /><Skills /><Experience /><Contact /><ScrollToTop /><GuidedTour /></main>;
+  return <main className="site-shell theme-editorial paper-noise"><SmoothScroll /><CursorSlash /><DecorativeBranches /><FallingLeaves /><WanderingCat /><Header /><Hero /><Projects /><Skills /><Experience /><Contact /><ScrollToTop /><GuidedTour /></main>;
 }
 
 function Router() {

@@ -1022,3 +1022,18 @@ body.tour-active .scroll-top-button { opacity: 0 !important; visibility: hidden 
   .contact-inner nav a { min-height: 44px; }
   .scroll-top-button { width: 44px; height: 44px; right: max(14px, env(safe-area-inset-right)); bottom: calc(14px + env(safe-area-inset-bottom)); }
 }
+
+/* Custom scrollbars - tuned to the editorial paper theme. */
+html { scrollbar-color: #b9a883 #ece4d3; scrollbar-width: thin; }
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: #ece4d3; }
+::-webkit-scrollbar-thumb {
+  background: #c3b393;
+  border: 3px solid #ece4d3;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: #c84d3d; }
+
+/* Lenis drives scrolling itself - disable native smooth interpolation so the
+   two never fight over the scroll position. */
+html.lenis.lenis-smooth { scroll-behavior: auto !important; }
