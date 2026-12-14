@@ -181,9 +181,9 @@ function Hero() {
       <div className="katana-hero-content">
         <Reveal className="hero-copy display max-w-[900px]" delay={80}><h1 className="m-0"><span className="block">PIYUSH BARASKAR</span></h1></Reveal>
         <Reveal className="editorial-hero-copy mt-8 max-w-[480px] text-[16px] leading-7 opacity-75" delay={160}>
-          <strong className="mono block text-[12px] uppercase tracking-[.18em]">ML &amp; BACKEND ENGINEER</strong>
+          <strong className="mono block text-[12px] uppercase tracking-[.18em]">SOFTWARE DEV + DESIGNER + ML</strong>
           <span className="mono block text-[12px] uppercase tracking-[.18em] mt-2">CS 2029</span>
-          <span className="mt-5 block" id="hero-description">Building at the intersection of Machine Learning and Backend Engineering.<br />Developing end to end software across machine learning, backend systems, databases, APIs, and frontend development.</span>
+          <span className="mt-5 block" id="hero-description">Building at the intersection of Machine Learning, Backend Engineering, and UI/UX Design.<br />Developing end to end full stack software's across machine learning, backend systems, databases, APIs, and beautiful user interfaces.</span>
         </Reveal>
         <Reveal className="mt-9 flex flex-wrap items-center gap-3" delay={240}>
           <button type="button" onClick={() => startGuidedTour()} className="tour-cta button-primary magnetic-button inline-flex items-center gap-3 px-6 py-3.5 text-[12px] font-bold uppercase tracking-[.18em]" data-testid="button-hero-tour">Give me tour !! <MousePointerClick size={15} className="hero-tour-icon" /></button>
@@ -392,7 +392,7 @@ function Projects() {
   return (
     <section id="projects" className="section-anchor border-t border-current/20 py-14">
       <div className="section-wrap">
-        <Reveal className="mb-12 flex items-end gap-5"><div><h2 className="section-title section-title-sm display">A few things<br /><span>I’ve made.</span></h2></div></Reveal>
+        <Reveal className="mb-12 flex items-end gap-5"><div><h2 className="section-title section-title-sm display">Things I've<br /><span>shipped.</span></h2></div></Reveal>
         <div className="grid items-stretch gap-4 sm:grid-cols-2 lg:gap-5">
           {projects.map((project, index) => <Reveal key={project.name} delay={index * 80} className="h-full"><ProjectCard project={project} /></Reveal>)}
           {Array.from({ length: emptyProjectSlots }, (_, i) => (
