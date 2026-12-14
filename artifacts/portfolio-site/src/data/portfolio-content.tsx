@@ -39,6 +39,10 @@ import astroShot1 from '@assets/astro-screenshot-1.webp';
 import astroShot2 from '@assets/astro-screenshot-2.webp';
 import astroShot3 from '@assets/astro-screenshot-3.webp';
 import astroShot4 from '@assets/astro-screenshot-4.webp';
+import daybookShot1 from '@assets/daybook-screenshot-1.webp';
+import daybookShot2 from '@assets/daybook-screenshot-2.webp';
+import daybookShot3 from '@assets/daybook-screenshot-3.webp';
+import daybookShot4 from '@assets/daybook-screenshot-4.webp';
 
 /**
  * All static portfolio content lives here; the section components in
@@ -142,6 +146,27 @@ export const projects: Project[] = [
   },
   {
     number: '03',
+    name: 'DAYBOOK',
+    description: 'A private AI journal that learns your habits, finds patterns, and helps you improve, powered by a local LLM with your data staying on-device.',
+    stack: ['TypeScript 98.5%', 'CSS 1.2%'],
+    accent: 'blue',
+    url: 'https://daybook-bioo.onrender.com/',
+    github: 'https://github.com/PIYUSH-NEXTGEN/Daybook',
+    details: [
+      '**DayBook** is built around a few simple habits that turn into something useful over time.',
+      '**Write a page a day.** Each date has one journal entry with a topic, a mood, weather, a location, and free-form writing in a rich text editor.',
+      '**Set goals next to your writing.** Goals belong to a specific date, so you can look back and see what you actually meant to do, next to what you ended up writing about.',
+      '**Get a real reflection, not a guess.** Ask DayBook a question in plain language. It reads your recent entries, goals, and profile, then answers using only what is actually in your journal.',
+      '**Let DayBook remember things.** The AI can suggest a memory worth keeping, such as the fact that you sleep badly before exam weeks. You approve or dismiss every suggestion, so nothing is remembered without your say so.',
+      '**Watch your streak.** A streak counts consecutive days with an entry, ending today. It resets honestly instead of being generous with the dates.',
+      '**Keep one image per entry.** Each journal page can hold a single photo. You can upload one or paste one from your clipboard. It is stored as a real file on your disk, and it comes back when you reopen that date.',
+      '**Read back your quotes.** Every entry gets a quote. Save the ones that land and find them later in your Library.',
+    ],
+    capabilities: [],
+    images: [daybookShot1, daybookShot2, daybookShot3, daybookShot4],
+  },
+  {
+    number: '04',
     name: 'LUMEN',
     description: 'A command-line and API-based image analysis tool for quality metrics, channel statistics, dominant colours, and exact-hash duplicate detection.',
     stack: ['Python', 'NumPy', 'Pandas', 'Pillow', 'Pydantic', 'Typer', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'React + Vite', 'pytest'],
@@ -161,7 +186,7 @@ export const projects: Project[] = [
 ];
 
 /* Reserved card slots — kept in the grid but empty until the next project ships. */
-export const emptyProjectSlots = 1;
+export const emptyProjectSlots = 0;
 
 export const skills: SkillGroup[] = [
   {
