@@ -211,7 +211,7 @@ function renderBold(text: string): ReactNode {
    card is on screen, so it never causes background re-renders or idle work. */
 const SLIDE_INTERVAL_MS = 2000;
 
-function ImageSlideshow({ images }: { images: string[] }) {
+function ImageSlideshow({ images, fit = 'cover' }: { images: string[]; fit?: 'cover' | 'contain' }) {
   const [index, setIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const [onScreen, setOnScreen] = useState(false);
@@ -242,7 +242,7 @@ function ImageSlideshow({ images }: { images: string[] }) {
     return () => window.clearInterval(timer);
   }, [onScreen, images.length]);
   return (
-    <div ref={containerRef} className="relative h-full w-full overflow-hidden bg-[#121417]">
+    <div ref={containerRef} className="relative h-full w-full overflow-hidden bg-[#e7dcc8]">
       {images.map((src, i) => (
         <img
           key={src}
@@ -251,12 +251,12 @@ function ImageSlideshow({ images }: { images: string[] }) {
           loading="lazy"
           decoding="async"
           draggable={false}
-          className={`absolute inset-0 h-full w-full object-cover ${i === index ? 'opacity-100' : 'opacity-0'}`}
+          className={`absolute inset-0 h-full w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'} ${i === index ? 'opacity-100' : 'opacity-0'}`}
         />
       ))}
       <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-1.5" aria-hidden="true">
         {images.map((src, i) => (
-          <span key={src} className={`h-1 w-1 rounded-full bg-white transition-opacity duration-300 ${i === index ? 'opacity-95' : 'opacity-35'}`} />
+          <span key={src} className={`h-1 w-1 rounded-full bg-current transition-opacity duration-300 ${i === index ? 'opacity-95' : 'opacity-35'}`} />
         ))}
       </div>
     </div>
@@ -267,14 +267,14 @@ function ProjectVisual({ accent, compact = false, images }: { accent: string; co
   const background = accent === 'coral' ? '#d5c3ad' : accent === 'gold' ? '#d7d5bd' : accent === 'blue' ? '#bdccd0' : '#c9ced0';
   if (images && images.length > 0) {
     return (
-      <div className={`project-visual project-visual-slideshow relative aspect-[2/1] w-full overflow-hidden border border-current/20 ${compact ? '' : 'mb-5'}`}>
-        <ImageSlideshow images={images} />
+      <div className={`project-visual project-visual-slideshow relative w-full overflow-hidden border border-current/20 ${compact ? 'flex-1 min-h-0' : 'mb-5 aspect-[2/1]'}`}>
+        <ImageSlideshow images={images} fit={compact ? 'contain' : 'cover'} />
       </div>
     );
   }
   if (compact) {
     return (
-      <div className="project-visual relative overflow-hidden border border-current/20" style={{ backgroundColor: background, height: '7rem' }}>
+      <div className="project-visual relative flex-1 min-h-0 overflow-hidden border border-current/20" style={{ backgroundColor: background }}>
         <div className="absolute bottom-2 left-3 right-3 top-2 border border-current/25 bg-black/10 p-2.5">
           <div className="mb-2 flex gap-1"><span className="h-1 w-1 rounded-full bg-current" /><span className="h-1 w-1 rounded-full bg-current opacity-35" /><span className="h-1 w-1 rounded-full bg-current opacity-15" /></div>
           <div className="grid h-8 grid-cols-[.8fr_1.2fr] gap-2">
@@ -349,7 +349,7 @@ function ProjectCard({ project }: { project: Project }) {
     <>
       <article
         ref={cardRef}
-        className="project-card project-card-compact katana-card flex h-full flex-col p-5"
+        className="project-card project-card-compact katana-card flex h-full w-full flex-col p-5"
         data-testid={`card-project-${project.number}`}
         onClick={handleOpen}
         onKeyDown={(event) => {
@@ -364,9 +364,12 @@ function ProjectCard({ project }: { project: Project }) {
         aria-label={`Open ${project.name} project details`}
       >
         <ProjectVisual accent={project.accent} compact images={project.images} />
-        <h3 className="display mt-4 text-2xl leading-tight">{project.name}</h3>
+        <h3 className="display mt-4 text-2xl leading-tight">
+          {project.name}
+          {project.badge && <span className="mono ml-3 align-middle text-[9px] font-semibold uppercase tracking-[.16em] opacity-60">{project.badge}</span>}
+        </h3>
         <span className="katana-card-line" aria-hidden="true" />
-        <p className="mb-4 mt-2 text-[15px] font-medium leading-7 opacity-80">{project.description}</p>
+        <p className="mb-4 mt-2 line-clamp-2 text-[15px] font-medium leading-7 opacity-80">{project.description}</p>
         <span className="project-open-cta mono mt-auto flex items-center justify-center gap-2 border border-current/20 py-2 text-[9px] uppercase tracking-[.15em] opacity-60">
           Open project <ArrowUpRight size={12} />
         </span>
@@ -379,9 +382,9 @@ function ProjectCard({ project }: { project: Project }) {
 /* Reserved slot — a quiet, non-interactive card kept empty until the next project ships. */
 function EmptyProjectCard() {
   return (
-    <article className="project-card project-card-compact katana-card flex h-full flex-col p-5" aria-hidden="true">
+    <article className="project-card project-card-compact katana-card flex h-full w-full flex-col p-5" aria-hidden="true">
       <ProjectVisual accent="ink" compact />
-      <div className="flex flex-1 items-center justify-center">
+      <div className="mt-auto flex items-center justify-center pt-4">
         <span className="mono text-[9px] uppercase tracking-[.16em] opacity-30">Coming soon</span>
       </div>
     </article>
@@ -389,15 +392,17 @@ function EmptyProjectCard() {
 }
 
 function Projects() {
+  const [featured, ...others] = projects;
   return (
     <section id="projects" className="section-anchor border-t border-current/20 py-14">
       <div className="section-wrap">
         <Reveal className="mb-12 flex items-end gap-5"><div><h2 className="section-title section-title-sm display">Things I've<br /><span>shipped.</span></h2></div></Reveal>
-        <div className="grid items-stretch gap-4 sm:grid-cols-2 lg:gap-5">
-          {projects.map((project, index) => <Reveal key={project.name} delay={index * 80} className="h-full"><ProjectCard project={project} /></Reveal>)}
+        <div className="projects-grid mx-auto grid max-w-[980px] items-start gap-4 sm:grid-cols-2 lg:gap-5">
+          {featured && <Reveal delay={0} className="aspect-square"><ProjectCard project={featured} /></Reveal>}
           {Array.from({ length: emptyProjectSlots }, (_, i) => (
-            <Reveal key={`empty-slot-${i}`} delay={(projects.length + i) * 80} className="h-full"><EmptyProjectCard /></Reveal>
+            <Reveal key={`empty-slot-${i}`} delay={(i + 1) * 80} className="aspect-square"><EmptyProjectCard /></Reveal>
           ))}
+          {others.map((project, index) => <Reveal key={project.name} delay={(emptyProjectSlots + index + 1) * 80} className="aspect-square"><ProjectCard project={project} /></Reveal>)}
         </div>
       </div>
     </section>

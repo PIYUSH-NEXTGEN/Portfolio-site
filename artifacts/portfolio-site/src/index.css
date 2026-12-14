@@ -879,7 +879,7 @@
 body.tour-active .scroll-top-button { opacity: 0 !important; visibility: hidden !important; transform: translateY(14px) !important; }
 
 /* Compact project card — resting state opens into a detail modal */
-.project-card-compact { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.project-card-compact { overflow: hidden; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
 .project-card-compact:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(32,42,54,.12); }
 .project-card-compact .project-card-chevron { transition: transform .25s ease; }
 .project-card-compact:hover .project-card-chevron { transform: rotate(-90deg); }
