@@ -53,3 +53,15 @@ artifacts/portfolio-site/scripts/processed/
 
 # Local dev-server smoke logs
 *.log
+
+# Raw MANABI source screenshots (optimized .webp copies live in attached_assets/)
+manabi1.png
+manabi2.png
+manabi3.png
+manabi4.png
+
+# Raw AstroChronoscope source screenshots (optimized .webp copies live in attached_assets/)
+astro1.webp
+astro2.webp
+astro3.webp
+astro4.webp

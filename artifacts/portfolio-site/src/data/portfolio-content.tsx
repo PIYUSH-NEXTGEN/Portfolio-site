@@ -35,6 +35,10 @@ import manabiShot1 from '@assets/manabi-screenshot-1.webp';
 import manabiShot2 from '@assets/manabi-screenshot-2.webp';
 import manabiShot3 from '@assets/manabi-screenshot-3.webp';
 import manabiShot4 from '@assets/manabi-screenshot-4.webp';
+import astroShot1 from '@assets/astro-screenshot-1.webp';
+import astroShot2 from '@assets/astro-screenshot-2.webp';
+import astroShot3 from '@assets/astro-screenshot-3.webp';
+import astroShot4 from '@assets/astro-screenshot-4.webp';
 
 /**
  * All static portfolio content lives here; the section components in
@@ -114,6 +118,30 @@ export const projects: Project[] = [
   },
   {
     number: '02',
+    name: 'ASTRO CHRONOSCOPE',
+    badge: 'NASA HACKATHON SOFTWARE',
+    description: 'A time-domain astronomical investigation platform for SPHEREx observations retrieved through NASA/IPAC IRSA.',
+    stack: ['Python 55.7%', 'TypeScript 31.5%', 'Jupyter Notebook 12.6%'],
+    accent: 'gold',
+    url: 'https://astrochronoscope.pages.dev/',
+    github: 'https://github.com/PIYUSH-NEXTGEN/AstroChronoscope',
+    details: [
+      '**AstroChronoscope** is a time-domain astronomical investigation platform for **SPHEREx** observations retrieved through **NASA/IPAC IRSA**. It queries multi-epoch archive observations, retrieves FITS cutouts, validates astrometric WCS solutions, performs differential image subtraction, extracts light curves, analyzes spectra, and cross-matches with **Gaia DR3**.',
+    ],
+    capabilities: [
+      '**Observation Discovery:** Query SPHEREx observations via IRSA SIA2 cone search with metadata mapping and multi-epoch timeline generation.',
+      '**FITS Processing:** Retrieve cutouts, extract celestial WCS solutions, and inspect HDU statistics, data flags, and PSF metrics.',
+      '**Differential Image Analysis:** Re-project multi-epoch images onto a common sky grid and compute difference images with variance propagation.',
+      '**Time-Domain Analysis:** Source detection, circular aperture photometry, and multi-epoch light curve generation.',
+      '**Spectrophotometry:** 1D spectral cube extraction and cross-epoch spectral comparison with correlation and residual analysis.',
+      '**Gaia DR3 Integration:** Cone search and astrometric cross-matching with proper motion propagation.',
+      "**Benchmark Target Presets:** One-click configuration for NASA benchmark targets: Barnard's Star, Epsilon Indi B, WISE 0855-0714, RW Aurigae, and R Draconis.",
+      '**Synchronous Operation Monitor:** Real-time lifecycle tracking of backend API requests with duration measurement and failure diagnostics.',
+    ],
+    images: [astroShot1, astroShot2, astroShot3, astroShot4],
+  },
+  {
+    number: '03',
     name: 'LUMEN',
     description: 'A command-line and API-based image analysis tool for quality metrics, channel statistics, dominant colours, and exact-hash duplicate detection.',
     stack: ['Python', 'NumPy', 'Pandas', 'Pillow', 'Pydantic', 'Typer', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'React + Vite', 'pytest'],
@@ -133,7 +161,7 @@ export const projects: Project[] = [
 ];
 
 /* Reserved card slots — kept in the grid but empty until the next project ships. */
-export const emptyProjectSlots = 2;
+export const emptyProjectSlots = 1;
 
 export const skills: SkillGroup[] = [
   {
