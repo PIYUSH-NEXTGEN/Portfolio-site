@@ -269,14 +269,14 @@ function ProjectVisual({ accent, compact = false, images }: { accent: string; co
   const background = accent === 'coral' ? '#d5c3ad' : accent === 'gold' ? '#d7d5bd' : accent === 'blue' ? '#bdccd0' : '#c9ced0';
   if (images && images.length > 0) {
     return (
-      <div className={`project-visual project-visual-slideshow relative w-full overflow-hidden border border-current/20 ${compact ? 'flex-1 min-h-0' : 'mb-5 aspect-[2/1]'}`}>
+      <div className={`project-visual project-visual-slideshow relative w-full overflow-hidden border border-current/20 ${compact ? 'aspect-video' : 'mb-5 aspect-[2/1]'}`}>
         <ImageSlideshow images={images} fit={compact ? 'contain' : 'cover'} />
       </div>
     );
   }
   if (compact) {
     return (
-      <div className="project-visual relative flex-1 min-h-0 overflow-hidden border border-current/20" style={{ backgroundColor: background }}>
+      <div className="project-visual relative aspect-video w-full overflow-hidden border border-current/20" style={{ backgroundColor: background }}>
         <div className="absolute bottom-2 left-3 right-3 top-2 border border-current/25 bg-black/10 p-2.5">
           <div className="mb-2 flex gap-1"><span className="h-1 w-1 rounded-full bg-current" /><span className="h-1 w-1 rounded-full bg-current opacity-35" /><span className="h-1 w-1 rounded-full bg-current opacity-15" /></div>
           <div className="grid h-8 grid-cols-[.8fr_1.2fr] gap-2">
@@ -394,17 +394,18 @@ function EmptyProjectCard() {
 }
 
 function Projects() {
-  const [featured, ...others] = projects;
+  const lead = projects.slice(0, -1);
+  const last = projects[projects.length - 1];
   return (
     <section id="projects" className="section-anchor border-t border-current/20 py-14">
       <div className="section-wrap">
         <Reveal className="mb-12 flex items-end gap-5"><div><h2 className="section-title section-title-sm display">Things I've<br /><span>shipped.</span></h2></div></Reveal>
-        <div className="projects-grid mx-auto grid max-w-[980px] items-start gap-4 sm:grid-cols-2 lg:gap-5">
-          {featured && <Reveal delay={0} className="aspect-square"><ProjectCard project={featured} /></Reveal>}
+        <div className="projects-grid mx-auto grid max-w-[1080px] items-stretch gap-4 sm:grid-cols-2 lg:gap-5">
+          {lead.map((project, index) => <Reveal key={project.name} delay={index * 80} className="h-full"><ProjectCard project={project} /></Reveal>)}
           {Array.from({ length: emptyProjectSlots }, (_, i) => (
-            <Reveal key={`empty-slot-${i}`} delay={(i + 1) * 80} className="aspect-square"><EmptyProjectCard /></Reveal>
+            <Reveal key={`empty-slot-${i}`} delay={(lead.length + i) * 80} className="h-full"><EmptyProjectCard /></Reveal>
           ))}
-          {others.map((project, index) => <Reveal key={project.name} delay={(emptyProjectSlots + index + 1) * 80} className="aspect-square"><ProjectCard project={project} /></Reveal>)}
+          {last && <Reveal delay={(lead.length + emptyProjectSlots) * 80} className="h-full"><ProjectCard project={last} /></Reveal>}
         </div>
       </div>
     </section>
