@@ -1,26 +1,31 @@
 import type { ComponentType, ReactNode } from 'react';
 import {
-  SiCplusplus,
+  SiCloudflare,
   SiFastapi,
   SiGo,
   SiJavascript,
   SiLeetcode,
-  SiMysql,
+  SiNeon,
+  SiNodedotjs,
   SiNumpy,
   SiPandas,
   SiPeerlist,
   SiPostgresql,
   SiPydantic,
   SiPython,
-  SiPytorch,
+  SiReact,
   SiRender,
   SiScikitlearn,
   SiSqlalchemy,
+  SiSqlite,
+  SiSupabase,
+  SiTailwindcss,
   SiTensorflow,
   SiTypescript,
   SiVercel,
+  SiVite,
 } from 'react-icons/si';
-import { FaDev, FaGithub, FaLinkedin, FaXTwitter } from 'react-icons/fa6';
+import { FaBrain, FaCode, FaDev, FaGithub, FaLinkedin, FaXTwitter } from 'react-icons/fa6';
 import { MatplotlibIcon, SeabornIcon } from '@/components/BrandIcons';
 
 /* Project screenshots: lossless WebP builds of the supplied attached_assets
@@ -196,41 +201,53 @@ export const skills: SkillGroup[] = [
       { name: 'Go', Icon: SiGo },
       { name: 'JavaScript', Icon: SiJavascript },
       { name: 'TypeScript', Icon: SiTypescript },
-      { name: 'C++', Icon: SiCplusplus },
+      { name: 'SQL', Icon: FaCode },
     ],
   },
   {
-    title: 'Machine Learning',
+    title: 'Frontend',
     items: [
-      { name: 'NumPy', Icon: SiNumpy },
-      { name: 'Pandas', Icon: SiPandas },
-      { name: 'Matplotlib', Icon: MatplotlibIcon },
-      { name: 'Seaborn', Icon: SeabornIcon },
-      { name: 'scikit-learn', Icon: SiScikitlearn },
-      { name: 'TensorFlow', Icon: SiTensorflow },
-      { name: 'PyTorch', Icon: SiPytorch },
+      { name: 'React', Icon: SiReact },
+      { name: 'Vite', Icon: SiVite },
+      { name: 'Tailwind CSS', Icon: SiTailwindcss },
     ],
   },
   {
     title: 'Backend',
     items: [
       { name: 'FastAPI', Icon: SiFastapi },
+      { name: 'Node.js', Icon: SiNodedotjs },
       { name: 'Pydantic', Icon: SiPydantic },
     ],
   },
   {
-    title: 'Databases',
+    title: 'Databases & ORM',
     items: [
-      { name: 'MySQL', Icon: SiMysql },
       { name: 'PostgreSQL', Icon: SiPostgresql },
+      { name: 'SQLite', Icon: SiSqlite },
       { name: 'SQLAlchemy', Icon: SiSqlalchemy },
     ],
   },
   {
-    title: 'Deployment',
+    title: 'AI / ML',
+    items: [
+      { name: 'scikit-learn', Icon: SiScikitlearn },
+      { name: 'TensorFlow', Icon: SiTensorflow },
+      { name: 'Supervised & Unsupervised Learning', Icon: FaBrain },
+      { name: 'NumPy', Icon: SiNumpy },
+      { name: 'Pandas', Icon: SiPandas },
+      { name: 'Matplotlib', Icon: MatplotlibIcon },
+      { name: 'Seaborn', Icon: SeabornIcon },
+    ],
+  },
+  {
+    title: 'DevOps & Deployment',
     items: [
       { name: 'Render', Icon: SiRender },
       { name: 'Vercel', Icon: SiVercel },
+      { name: 'Neon DB', Icon: SiNeon },
+      { name: 'Supabase', Icon: SiSupabase },
+      { name: 'Cloudflare', Icon: SiCloudflare },
     ],
   },
 ];
