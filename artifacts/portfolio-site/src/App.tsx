@@ -465,8 +465,8 @@ function Experience() {
 
         <Reveal className="mono mb-3 text-[10px] uppercase tracking-[.15em] opacity-60">Experience</Reveal>
         <div className="divide-y divide-current/20 border-y border-current/20">
-          {experience.map(({ date, role, description }) => (
-            <div key={role} className="grid gap-2 py-4 sm:grid-cols-[.28fr_.72fr]">
+          {experience.map(({ date, role, description }, index) => (
+            <div key={role} className="grid gap-2 py-4 sm:grid-cols-[.28fr_.72fr]" data-testid={`row-experience-${index + 1}`}>
               <div className="mono text-[10px] font-medium uppercase leading-5 tracking-[.13em] opacity-85">{date}</div>
               <div>
                 <h3 className="display text-lg">{role}</h3>

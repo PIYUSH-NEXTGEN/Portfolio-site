@@ -16,6 +16,9 @@ interface TourStep {
   /* When true the caption bubble stays hidden for this step — used while the
      tour is selecting hero text so the bubble never covers the highlight. */
   silent?: boolean;
+  /* When true the hovered element's own floating text stays off for this step
+     (the friends' name pill), so only the cursor moves. */
+  quiet?: boolean;
   /* Optional anchor element the scroll aligns near the top of the viewport
      (below the sticky nav) — used when the target sits deep inside a tall
      section whose heading should stay visible. */
@@ -50,20 +53,27 @@ const TOUR_STEPS: TourStep[] = [
   /* 2 · Hero — highlight the description the way a human drags a selection,
      one word at a time, cursor riding the end of the highlight */
   { selector: '#hero-description', caption: 'The short version, straight from the page.', action: 'select', hold: 2000, spot: { fx: 0.1, fy: 0.35 }, silent: true },
-  /* 3 · Projects — glide in, whole card in frame, cursor parked in the gap
-     between the image preview and the description */
-  { selector: '[data-testid="card-project-01"]', caption: 'Open the project card to see more details.', action: 'hover', hold: 2800, anchor: '#projects', spot: { fx: 0.5, fy: 0.7 } },
-  /* 3 · Tech stack — the cursor parks to the right of the heading, clear of
-     the list, so nothing it covers is something you were meant to read */
-  { selector: '#skills h2.section-title', caption: 'The tech stack I work with, from languages to the ML layer.', action: 'visit', hold: 2000, spot: { fx: 0.9, fy: 0.5 }, anchor: '#skills' },
-  /* 4 · The record — same idea: cursor beside the heading, not on the copy */
-  { selector: '#experience h2.section-title', caption: 'The record I am building, roles and wins so far.', action: 'visit', hold: 2000, spot: { fx: 0.9, fy: 0.5 }, anchor: '#experience' },
-  /* 5 · Achievements, then the resume */
-  { selector: '.achievement-row:nth-of-type(1)', caption: 'A few wins worth pinning up.', action: 'hover', hold: 1600 },
+  /* 3 · Projects — the top row first, left card then right card, then the
+     bottom row, so the cursor moves the way the eye reads the grid. The
+     anchor keeps the section heading in frame for the first row. */
+  { selector: '[data-testid="card-project-01"]', caption: 'My flagship project. People use it from all over the world.', action: 'hover', hold: 2800, anchor: '#projects', spot: { fx: 0.5, fy: 0.7 } },
+  { selector: '[data-testid="card-project-02"]', caption: 'Built at the NASA hackathon. My best hackathon so far.', action: 'hover', hold: 2600, anchor: '#projects', spot: { fx: 0.5, fy: 0.7 } },
+  { selector: '[data-testid="card-project-03"]', caption: 'A fun local app. Do try it.', action: 'hover', hold: 2400, spot: { fx: 0.5, fy: 0.7 } },
+  { selector: '[data-testid="card-project-04"]', caption: 'My first full stack project.', action: 'hover', hold: 2400, spot: { fx: 0.5, fy: 0.7 } },
+  /* 4 · Tech stack — one stop on the section heading, cursor held still
+     beside it so the whole list stays readable for a long beat */
+  { selector: '#skills h2.section-title', caption: 'The tech stack I work with, from languages to the ML layer.', action: 'visit', hold: 3500, anchor: '#skills', spot: { fx: 0.9, fy: 0.5 } },
+  /* 5 · The record — one stop per role, then the resume card */
+  { selector: '[data-testid="row-experience-1"]', caption: 'Enjoying the freedom of building my own thing.', action: 'hover', hold: 2000, anchor: '#experience', spot: { fx: 0.14, fy: 0.4 } },
+  { selector: '[data-testid="row-experience-2"]', caption: 'The community I am proud of.', action: 'hover', hold: 2000, spot: { fx: 0.14, fy: 0.4 } },
   { selector: '[data-testid="text-resume-status"]', caption: 'The resume will be uploaded soon.', action: 'hover', hold: 2200 },
-  /* 6 · Contact — direct email link */
+  /* 6 · Friends' corners — hover the first two circles, the way a visitor would */
+  { selector: '[data-testid="link-friend-0xna"]', caption: 'Friends\u2019 corners. Each circle opens a portfolio I like.', action: 'hover', hold: 2200, spot: { fx: 0.5, fy: 0.5 }, anchor: '#friends' },
+  /* Second circle: no caption and no name pill — just the lift and the ring. */
+  { selector: '[data-testid="link-friend-animesh"]', caption: '', action: 'hover', hold: 2000, spot: { fx: 0.5, fy: 0.5 }, silent: true, quiet: true },
+  /* 7 · Contact — direct email link */
   { selector: '[data-testid="link-contact-address"]', caption: 'You can reach me at this email address.', action: 'hover', hold: 2200 },
-  /* 7 · Repository — hover without opening an external page */
+  /* 8 · Repository — hover without opening an external page */
   { selector: '[data-testid="link-star-repo"]', caption: 'Like the design? Star the repo on GitHub.', action: 'hover', hold: 2200 },
 ];
 
@@ -297,6 +307,7 @@ export default function GuidedTour() {
   const runSteps = async () => {
     const finish = () => {
       document.body.classList.remove('tour-active');
+      document.body.classList.remove('tour-quiet');
       cursorRef.current?.classList.remove('tour-cursor-click');
       setCaptionOn(false);
       runningRef.current = false;
@@ -321,7 +332,9 @@ export default function GuidedTour() {
         if (step.action === 'hover') {
           /* CSS :hover can't be faked with events — mirror it with a class. */
           el.classList.add('tour-hover');
+          if (step.quiet) document.body.classList.add('tour-quiet');
           await holdOnTarget(el, step.spot?.fx ?? 0.5, step.spot?.fy ?? 0.5, step.hold);
+          document.body.classList.remove('tour-quiet');
           el.classList.remove('tour-hover');
         } else if (step.action === 'select') {
           /* Mark the description with a continuous drag — the selection edge
