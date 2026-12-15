@@ -253,7 +253,9 @@
 }
 .theme-editorial .social-link:hover { opacity: 1; transform: translateY(-2px); border-color: var(--brand, #000); }
 .theme-editorial .social-link:hover svg { color: #fff; transform: rotateY(360deg); }
-.theme-editorial .social-link:hover::before { top: 0; }
+.theme-editorial .social-link:hover::before, .theme-editorial .social-link:focus-visible::before { top: 0; }
+.theme-editorial .social-link:focus-visible { opacity: 1; transform: translateY(-2px); border-color: var(--brand, #000); }
+.theme-editorial .social-link:focus-visible svg { color: #fff; transform: rotateY(360deg); }
 .theme-editorial .hero-art .orb { background: #c84d3d; box-shadow: 26px 22px 0 #f0ae78; }
 /* ── Footer — deep ink band with a coral rule ───────────────────────────
    Ink (#202a36) + paper (#ece4d3) + coral (#c84d3d) are the three brand
@@ -966,7 +968,11 @@ body.tour-active .scroll-top-button { opacity: 0 !important; visibility: hidden 
 .nav-community { min-height: 44px; flex-shrink: 0; white-space: nowrap; }
 .primary-navigation { display: flex; align-items: center; gap: 24px; }
 .nav-menu-button { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid currentColor; cursor: pointer; }
-.nav a:focus-visible, .nav-menu-button:focus-visible { outline: 2px solid #c84d3d; outline-offset: 3px; }
+/* Text links and the menu button keep a coral focus ring. The round social
+   icons do not: a ring around a circle reads as a red badge, so they show
+   the same brand fill and lift that hover uses instead. */
+.nav a:not(.social-link):focus-visible, .nav-menu-button:focus-visible { outline: 2px solid #c84d3d; outline-offset: 3px; }
+.nav .social-link:focus-visible { outline: none; }
 .section-anchor { scroll-margin-top: 84px; }
 .katana-hero > *, .skill-group > * { min-width: 0; }
 .project-card, .project-modal-panel, .contact-inner { overflow-wrap: anywhere; }
