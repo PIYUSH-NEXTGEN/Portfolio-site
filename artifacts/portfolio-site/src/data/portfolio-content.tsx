@@ -252,26 +252,24 @@ export const skills: SkillGroup[] = [
   },
 ];
 
-export const experience: ExperienceEntry[] = [
+export const education: ExperienceEntry[] = [
   {
     date: '2025 — 2029',
     role: 'B.Tech in Computer Science',
     description: <>Technocrats Institute of Technology</>,
   },
+];
+
+export const experience: ExperienceEntry[] = [
   {
     date: '2025 — Present',
-    role: 'Independent ML & Backend Developer',
-    description: <>Building practical applications across machine learning, backend systems, APIs, databases, and frontend development, with a focus on developing software end to end.</>,
+    role: 'Independent Developer',
+    description: <>Building at the intersection of machine learning, backend engineering, and UI/UX design, shipping end-to-end full stack software across ML, APIs, databases, and beautiful user interfaces.</>,
   },
   {
     date: '2025 — Present',
     role: 'Founder & Lead, Nextgen Programmers',
     description: <>Built and lead a worldwide programming community of <strong className="font-semibold">700+ active members</strong>, creating a space for developers to learn, collaborate, and grow together.</>,
-  },
-  {
-    date: 'May 2026 — Jun 2026',
-    role: 'GSSOC Contributor',
-    description: <>Merged <strong className="font-semibold">9 pull requests</strong> while contributing to open source projects during GirlScript Summer of Code 2026.</>,
   },
 ];
 

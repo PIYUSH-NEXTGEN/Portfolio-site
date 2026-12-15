@@ -15,8 +15,8 @@ import { DecorativeBranches } from '@/components/Decorations';
 import { WanderingCat } from '@/components/WanderingCat';
 import NotFound from '@/pages/NotFound';
 import {
-  achievements,
   CONTACT_INBOX,
+  education,
   emptyProjectSlots,
   experience,
   projects,
@@ -458,7 +458,6 @@ function Experience() {
         <Reveal className="mb-8">
           <div>
             <h2 className="section-title section-title-sm display">The record<br /><span>I’m building.</span></h2>
-            <p className="mt-5 max-w-[440px] text-sm leading-6 opacity-70">My experience, the programming community I’ve built, and the opportunities that have shaped my journey so far and resume.</p>
           </div>
         </Reveal>
 
@@ -477,13 +476,14 @@ function Experience() {
 
         <div className="mt-10 grid items-stretch gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-0 lg:divide-x lg:divide-current/15">
           <div className="lg:pr-12">
-            <Reveal className="mono mb-3 text-[10px] uppercase tracking-[.15em] opacity-60">Achievements</Reveal>
+            <Reveal className="mono mb-3 text-[10px] uppercase tracking-[.15em] opacity-60">Education</Reveal>
             <Reveal>
               <div className="divide-y divide-current/10 border-t border-current/10">
-                {achievements.map(({ key, title, detail }) => (
-                  <div key={key} className="achievement-row py-4">
-                    <h3 className="display text-lg">{title}</h3>
-                    <p className="mt-1.5 max-w-[470px] text-sm leading-6 opacity-65">{detail}</p>
+                {education.map(({ date, role, description }) => (
+                  <div key={role} className="py-3">
+                    <div className="mono text-[10px] font-medium uppercase leading-5 tracking-[.13em] opacity-85">{date}</div>
+                    <h3 className="display mt-1 text-lg">{role}</h3>
+                    <p className="mt-1.5 max-w-[470px] text-sm leading-6 opacity-65">{description}</p>
                   </div>
                 ))}
               </div>
