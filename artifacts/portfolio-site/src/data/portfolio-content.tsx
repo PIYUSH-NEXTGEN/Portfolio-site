@@ -286,3 +286,67 @@ export const achievements: Achievement[] = [
     detail: <>Ranked <strong className="font-semibold">2,525th among 47,951 participants</strong>, placing in the top 4% of contributors.</>,
   },
 ];
+
+/* Friends' portfolios — a small circle each, shown just above the contact
+   band. `image` is a file name in public/; without one the circle shows a
+   monogram (`initial`) so a new friend needs no artwork. */
+export type FriendEntry = {
+  name: string;
+  site: string;
+  href: string;
+  image?: string;
+  /** Shown instead of a monogram when the friend has no artwork file. */
+  icon?: 'github' | 'code';
+  initial: string;
+  accent: string;
+};
+
+export const friends: FriendEntry[] = [
+  {
+    name: '0xna',
+    site: '0xna.is-a.dev',
+    href: 'https://0xna.is-a.dev/',
+    image: 'friend-0xna.png',
+    initial: '0',
+    accent: '#c84d3d',
+  },
+  {
+    name: 'Animesh',
+    site: 'animesh.pages.dev',
+    href: 'https://animesh.pages.dev/',
+    initial: 'A',
+    accent: '#3f6f7d',
+  },
+  {
+    name: 'Ranveer',
+    site: '@ranveerminhas0',
+    href: 'https://github.com/ranveerminhas0',
+    image: 'friend3.jpg',
+    initial: 'R',
+    accent: '#4c6b8a',
+  },
+  {
+    name: 'Mokshon',
+    site: '@MokshonWork',
+    href: 'https://github.com/MokshonWork',
+    image: 'friend4.jpg',
+    initial: 'M',
+    accent: '#7c6a58',
+  },
+  {
+    name: 'Divyansh',
+    site: 'divyansh.dev.gohack.xyz',
+    href: 'https://divyansh.dev.gohack.xyz/',
+    image: 'friend8.jpg',
+    initial: 'D',
+    accent: '#8a6f4e',
+  },
+  {
+    name: 'Harshith',
+    site: '@Harshith1702',
+    href: 'https://github.com/Harshith1702',
+    image: 'friend6.jpg',
+    initial: 'H',
+    accent: '#3a3f47',
+  },
+];

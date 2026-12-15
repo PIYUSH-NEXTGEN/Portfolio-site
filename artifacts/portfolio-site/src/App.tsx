@@ -1,6 +1,6 @@
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowUp, ArrowUpRight, Menu, MousePointerClick, Star, X } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, CodeXml, Menu, MousePointerClick, Star, X } from 'lucide-react';
 import { FaDiscord, FaGithub } from 'react-icons/fa6';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
@@ -19,9 +19,11 @@ import {
   education,
   emptyProjectSlots,
   experience,
+  friends,
   projects,
   skills,
   socialLinks,
+  type FriendEntry,
   type Project,
 } from '@/data/portfolio-content';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
@@ -501,6 +503,59 @@ function Experience() {
   );
 }
 
+/* Friends' portfolios — one circular avatar per friend. Hover lifts the
+   circle, spins its dashed ring and reveals the site name; a click opens the
+   friend's portfolio in a new tab. Friends without artwork fall back to a
+   monogram, so adding one is a single entry in the data file. */
+function FriendAvatar({ friend }: { friend: FriendEntry }) {
+  return (
+    <a
+      href={friend.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="friend-link"
+      style={{ '--friend-accent': friend.accent } as CSSProperties}
+      aria-label={`${friend.name} — open portfolio (${friend.site})`}
+      title={`${friend.name} · ${friend.site}`}
+      data-testid={`link-friend-${friend.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+    >
+      <span className="friend-ring" aria-hidden="true" />
+      <span className="friend-avatar">
+        {friend.image ? (
+          <img src={`${import.meta.env.BASE_URL}${friend.image}`} alt={`${friend.name} logo`} width={400} height={400} loading="lazy" decoding="async" draggable={false} />
+        ) : friend.icon === 'github' ? (
+          <FaGithub className="friend-glyph" aria-hidden="true" />
+        ) : friend.icon === 'code' ? (
+          <CodeXml className="friend-glyph" strokeWidth={1.75} aria-hidden="true" />
+        ) : (
+          <span className="friend-monogram display" aria-hidden="true">{friend.initial}</span>
+        )}
+      </span>
+      <span className="friend-tag mono" aria-hidden="true">{friend.site}</span>
+    </a>
+  );
+}
+
+function Friends() {
+  return (
+    <section id="friends" className="section-anchor border-t border-current/20 py-12">
+      <div className="section-wrap">
+        <Reveal>
+          <div className="friends-row">
+            <div className="friends-copy">
+              <div className="mono text-[10px] uppercase tracking-[.15em] opacity-60">Friends' corners</div>
+              <h2 className="display mt-2 text-2xl leading-tight">Builders I<br /><span className="opacity-60">build with.</span></h2>
+            </div>
+            <div className="friends-circle-row">
+              {friends.map(friend => <FriendAvatar key={friend.href} friend={friend} />)}
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Contact() {
   return (
     <section id="contact" className="section-anchor contact-section py-6">
@@ -532,7 +587,7 @@ function Contact() {
 }
 
 function Home() {
-  return <main className="site-shell theme-editorial paper-noise"><SmoothScroll /><CursorSlash /><DecorativeBranches /><FallingLeaves /><WanderingCat /><Header /><Hero /><Projects /><Skills /><Experience /><Contact /><ScrollToTop /><GuidedTour /></main>;
+  return <main className="site-shell theme-editorial paper-noise"><SmoothScroll /><CursorSlash /><DecorativeBranches /><FallingLeaves /><WanderingCat /><Header /><Hero /><Projects /><Skills /><Experience /><Friends /><Contact /><ScrollToTop /><GuidedTour /></main>;
 }
 
 function Router() {

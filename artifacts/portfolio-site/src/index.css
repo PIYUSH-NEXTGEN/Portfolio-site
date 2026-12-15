@@ -1037,3 +1037,100 @@ html { scrollbar-color: #b9a883 #ece4d3; scrollbar-width: thin; }
 /* Lenis drives scrolling itself - disable native smooth interpolation so the
    two never fight over the scroll position. */
 html.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+/* ── Friends' portfolios ────────────────────────────────────────────────
+   A short strip above the contact band: one circular avatar per friend.
+   Hover lifts the circle, spins the dashed ring and slides the site name
+   out below; the whole circle is the link, so a click opens the portfolio.
+   The accent colour comes in as --friend-accent from the data file. */
+/* Copy first, circles in a row underneath it — never beside the text. */
+.friends-row { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+.friends-copy { min-width: 0; }
+.friends-circle-row { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; padding: 4px 6px 12px; }
+
+.friend-link {
+  position: relative;
+  display: grid;
+  width: 92px;
+  height: 92px;
+  border-radius: 9999px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform .35s cubic-bezier(.22, .68, 0, 1.2);
+}
+.friend-link:hover, .friend-link:focus-visible, .friend-link.tour-hover { transform: translateY(-6px) scale(1.05); }
+.friend-link:focus-visible { outline: 2px solid var(--friend-accent, #c84d3d); outline-offset: 10px; }
+
+.friend-avatar {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  border: 1px solid rgba(32, 42, 54, .25);
+  background: linear-gradient(140deg, var(--friend-accent, #c84d3d) 0%, #202a36 92%);
+  box-shadow: 0 6px 16px rgba(32, 42, 54, .14);
+  transition: border-color .3s ease, box-shadow .35s ease;
+}
+.friend-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.22, .68, 0, 1.2); }
+.friend-link:hover .friend-avatar img, .friend-link:focus-visible .friend-avatar img, .friend-link.tour-hover .friend-avatar img { transform: scale(1.14) rotate(-4deg); }
+.friend-link:hover .friend-avatar,
+.friend-link.tour-hover .friend-avatar,
+.friend-link:focus-visible .friend-avatar {
+  border-color: var(--friend-accent, #c84d3d);
+  box-shadow: 0 12px 26px rgba(32, 42, 54, .26), 0 0 0 5px rgba(200, 77, 61, .14);
+}
+.friend-monogram { font-size: 32px; font-weight: 700; line-height: 1; color: #ece4d3; letter-spacing: -.02em; }
+/* GitHub mark for friends who only gave an account, not a picture. */
+.friend-glyph { width: 44%; height: 44%; color: #ece4d3; transition: transform .45s cubic-bezier(.22, .68, 0, 1.2); }
+.friend-link:hover .friend-glyph, .friend-link:focus-visible .friend-glyph, .friend-link.tour-hover .friend-glyph { transform: scale(1.08) rotate(-6deg); }
+
+/* Dashed ring: hidden at rest, spins into place on hover. */
+.friend-ring {
+  position: absolute;
+  inset: -7px;
+  border-radius: 9999px;
+  border: 1.5px dashed var(--friend-accent, #c84d3d);
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+}
+.friend-link:hover .friend-ring, .friend-link:focus-visible .friend-ring, .friend-link.tour-hover .friend-ring { opacity: .95; animation: friend-ring-spin 9s linear infinite; }
+@keyframes friend-ring-spin { to { transform: rotate(360deg); } }
+
+.friend-tag {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: calc(100% + 9px);
+  padding: 2px 9px;
+  border: 1px solid rgba(32, 42, 54, .35);
+  border-radius: 9999px;
+  background: #ece4d3;
+  color: #202a36;
+  font-size: 9px;
+  letter-spacing: .1em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity .3s ease, transform .3s ease;
+  pointer-events: none;
+}
+.friend-link:hover .friend-tag, .friend-link:focus-visible .friend-tag, .friend-link.tour-hover .friend-tag { opacity: 1; transform: translate(-50%, 0); }
+/* The tour can ask a hovered friend circle for silence — no name pill. */
+body.tour-quiet .friend-tag { opacity: 0 !important; transform: translate(-50%, 8px) !important; }
+
+/* Touch screens have no hover, and small screens have no room: keep the
+   names off and let the circle itself carry the link. */
+@media (hover: none), (max-width: 640px) { .friend-tag { display: none; } }
+
+@media (max-width: 640px) { .friends-circle-row { gap: 22px; } .friend-link { width: 78px; height: 78px; } }
+@media (max-width: 420px) { .friends-circle-row { gap: 18px; row-gap: 24px; } .friend-link { width: 68px; height: 68px; } }
+@media (prefers-reduced-motion: reduce) {
+  .friend-link, .friend-avatar, .friend-avatar img, .friend-tag, .friend-ring { transition: none; }
+  .friend-link:hover .friend-ring, .friend-link:focus-visible .friend-ring { animation: none; }
+  .friend-link:hover, .friend-link:focus-visible { transform: none; }
+}
