@@ -264,7 +264,7 @@ export const experience: ExperienceEntry[] = [
   {
     date: '2025 — Present',
     role: 'Independent Developer',
-    description: <>Building at the intersection of machine learning, backend engineering, and UI/UX design, shipping end-to-end full stack software across ML, APIs, databases, and beautiful user interfaces.</>,
+    description: <>Building at the intersection of machine learning, backend engineering, and UI/UX design. Shipping end-to-end full stack software across ML, APIs, databases, and beautiful user interfaces.</>,
   },
   {
     date: '2025 — Present',
@@ -348,5 +348,13 @@ export const friends: FriendEntry[] = [
     image: 'friend6.jpg',
     initial: 'H',
     accent: '#3a3f47',
+  },
+  {
+    name: 'Kamal',
+    site: 'kamalncodrpf.vercel.app',
+    href: 'https://kamalncodrpf.vercel.app/',
+    image: 'friend7.jpg',
+    initial: 'K',
+    accent: '#4a4f57',
   },
 ];
