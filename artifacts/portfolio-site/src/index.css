@@ -166,10 +166,6 @@
   --text-sub: 1.125rem;
   --text-body: 0.875rem;
 }
-/* Cinematic intro overlay sits outside .theme-editorial, so give it the
-   same three tokens explicitly: title = heading, rule/lines = sub,
-   meta chrome = body. */
-.intro-overlay { --text-heading: clamp(2rem, 4.6vw, 3.75rem); --text-sub: 1.125rem; --text-body: 0.875rem; }
 .theme-editorial .t-heading { font-size: var(--text-heading) !important; line-height: 1.05 !important; }
 .theme-editorial .t-sub { font-size: var(--text-sub) !important; line-height: 1.4 !important; }
 .theme-editorial .t-body { font-size: var(--text-body) !important; line-height: 1.6 !important; }
