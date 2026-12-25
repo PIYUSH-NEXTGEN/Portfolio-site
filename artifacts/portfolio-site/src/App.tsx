@@ -5,7 +5,6 @@ import { FaDiscord, FaGithub } from 'react-icons/fa6';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
-import { IntroSequence } from '@/components/intro/IntroSequence';
 import { CursorSlash, NavKatana } from '@/components/Katana';
 import { ModalBackdrop, useModalClose } from '@/components/Modal';
 import GuidedTour, { startGuidedTour } from '@/components/GuidedTour';
@@ -604,7 +603,6 @@ function App() {
     <>
       <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
         <Router />
-        <IntroSequence />
       </WouterRouter>
       <Analytics />
       <SpeedInsights />
